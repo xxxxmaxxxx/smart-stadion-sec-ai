@@ -14,7 +14,7 @@ Podczas imprez masowych (mecze, koncerty, zawody lekkoatletyczne) bramki biletow
 ```mermaid
 flowchart LR
     subgraph EDGE["STREFA 1: EDGE – STADION (Niskie zaufanie)"]
-        GATES["Bramki Biletowe x5<br/>(Python Simulator)"]
+        GATES["(Bramki Biletowe + Czujniki Tłumu) x5 <br/>(Python Simulator)"]
         ROGUE["Intruz / Nieautoryzowany klient<br/>(Scapy / Test ataku)"]
     end
 
