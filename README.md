@@ -16,5 +16,5 @@
 * `02-infrastruktura-devops/` – Docker Compose, konfiguracja brokera MQTT, NTP i Ansible
 * `03-bezpieczenstwo-sec/` – Model zagrozen STRIDE, skrypty certyfikatow mTLS, reguly Suricata/Wazuh
 * `04-analityka-ai/` – Silnik wykrywania anomalii w Pythonie (Isolation Forest)
-* `05-symulator-stadionu/` – Symulator bramek biletowych oraz generator ruchu atakujacego
+* `05-symulator-bramek/` – Symulator bramek biletowych oraz generator ruchu atakujacego
 * `06-testy-i-audyt/` – Scenariusze testowe (M5), dowody dzialania i raport podatnosci
