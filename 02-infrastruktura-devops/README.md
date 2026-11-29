@@ -17,3 +17,15 @@ weryfikacja poprawnosci startu brokera
 docker logs --tail 15 stadion-mqtt-broker
 Weryfikacja zabezpieczen mTLS oraz ACL 
 ./06-testy-i-audyt/uruchom-testy-poc.sh
+
+## 3. Narzedzia operacyjne i diagnostyczne (Cheat Sheet)
+
+Zestaw podstawowych narzedzi i polecen wykorzystywanych do zarzadzania, monitorowania oraz audytu srodowiska:
+
+| Narzedzie | Rola w projekcie | Przykladowe polecenie diagnostyczne |
+| :--- | :--- | :--- |
+| **Docker Engine & Compose** | Orkiestracja kontenerow i izolacja sieci (`edge_net`, `dmz_net`, `cloud_net`) | `docker ps` (lista dzialajacych kontenerow)<br>`docker ps -a` (wszystkie kontenery, rowniez zatrzymane) |
+| **Logi kontenerow (Docker Logs)** | Podglad pracy brokera Mosquitto oraz odrzucen polaczen mTLS/ACL na zywo | `docker logs --tail 20 stadion-mqtt-broker`<br>`docker logs -f stadion-mqtt-broker` (sledzenie na zywo) |
+| **OpenSSL** | Generowanie i weryfikacja struktury certyfikatow X.509 oraz podpisow CA | `openssl x509 -in 03-bezpieczenstwo-sec/certyfikaty/gate-01.crt -noout -subject -dates` |
+| **Eclipse Mosquitto Client (`mosquitto_pub`)** | Symulacja klientow IoT oraz reczne testy penetracyjne mTLS i reguly ACL | `./06-testy-i-audyt/uruchom-testy-poc.sh` |
+| **Inspekcja sieci Docker** | Weryfikacja adresacji IP i izolacji podsieci miedzy strefami | `docker network inspect 02-infrastruktura-devops_edge_net` |
